@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KoTECH — Digital Learning & School Management for Papua New Guinea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,wght@0,700;1,700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#0b2a5c;
+  --navy-dark:#071c3e;
+  --navy-mid:#163873;
+  --green:#1a7a4a;
+  --green-light:#e8f5ee;
+  --green-mid:#25a066;
+  --amber:#e8910a;
+  --amber-light:#fef3e2;
+  --sky:#ddeeff;
+  --sky-mid:#b8d8f8;
+  --white:#ffffff;
+  --off:#f5f7fc;
+  --off2:#eef2f9;
+  --text:#1a2033;
+  --muted:#5a6278;
+  --light:#8896b0;
+  --border:#d8e2f0;
+  --serif:'Fraunces',Georgia,serif;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
+  --radius:12px;
+  --radius-lg:20px;
+  --shadow:0 4px 24px rgba(11,42,92,0.10);
+  --shadow-lg:0 12px 48px rgba(11,42,92,0.15);
+}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);color:var(--text);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+
+/* TYPOGRAPHY */
+h1,h2,h3{font-weight:700;line-height:1.15;letter-spacing:-0.02em;}
+h1{font-size:clamp(36px,5.5vw,66px);}
+h2{font-size:clamp(28px,3.5vw,44px);}
+h3{font-size:clamp(18px,2vw,22px);}
+p{line-height:1.7;}
+a{text-decoration:none;}
+img{max-width:100%;display:block;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(11,42,92,0.97);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:68px;
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.03em;
+}
+.nav-logo-mark{
+  width:38px;height:38px;border-radius:9px;
+  background:linear-gradient(135deg,var(--green-mid),var(--green));
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;color:#fff;
+}
+.nav-logo span{color:var(--green-mid);}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,0.75);transition:color .2s;}
+.nav-links a:hover{color:#fff;}
+.nav-actions{display:flex;gap:10px;align-items:center;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--sans);font-weight:600;font-size:14px;
+  padding:10px 22px;border-radius:8px;border:none;cursor:pointer;
+  transition:transform .15s,box-shadow .15s,opacity .2s;
+  text-decoration:none;
+}
+.btn:hover{transform:translateY(-1px);}
+.btn-white{background:#fff;color:var(--navy);}
+.btn-white:hover{box-shadow:0 4px 16px rgba(255,255,255,0.25);}
+.btn-green{background:var(--green);color:#fff;}
+.btn-green:hover{background:#166640;box-shadow:0 4px 20px rgba(26,122,74,0.35);}
+.btn-amber{background:var(--amber);color:#fff;}
+.btn-amber:hover{background:#c97a08;box-shadow:0 4px 20px rgba(232,145,10,0.35);}
+.btn-navy{background:var(--navy);color:#fff;}
+.btn-navy:hover{background:var(--navy-dark);}
+.btn-outline-navy{background:transparent;color:var(--navy);border:2px solid var(--navy);}
+.btn-outline-navy:hover{background:var(--navy);color:#fff;}
+.btn-outline-white{background:transparent;color:#fff;border:2px solid rgba(255,255,255,0.5);}
+.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,0.1);}
+.btn-lg{font-size:16px;padding:14px 32px;border-radius:10px;}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:var(--navy-dark);
+  display:flex;flex-direction:column;justify-content:center;
+  padding:120px 32px 80px;
+  position:relative;overflow:hidden;
+}
+.hero-bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.hero-bg-orb1{
+  position:absolute;top:-150px;right:-100px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(26,122,74,0.18) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-bg-orb2{
+  position:absolute;bottom:-200px;left:-150px;
+  width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,80,160,0.25) 0%,transparent 65%);
+  pointer-events:none;
+}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(26,122,74,0.2);border:1px solid rgba(37,160,102,0.4);
+  border-radius:100px;padding:6px 16px;
+  font-size:13px;color:var(--green-mid);font-weight:600;
+  margin-bottom:28px;
+}
+.hero-badge-dot{width:7px;height:7px;border-radius:50%;background:var(--green-mid);}
+.hero h1{
+  font-family:var(--serif);
+  color:#fff;
+  font-size:clamp(38px,5vw,62px);
+  line-height:1.05;
+  margin-bottom:24px;
+}
+.hero h1 span{color:var(--green-mid);}
+.hero-sub{
+  font-size:18px;color:rgba(255,255,255,0.72);
+  line-height:1.7;max-width:560px;margin-bottom:40px;
+  font-weight:400;
+}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-stats{
+  display:flex;gap:32px;margin-top:52px;padding-top:36px;
+  border-top:1px solid rgba(255,255,255,0.1);flex-wrap:wrap;
+}
+.hero-stat-num{font-size:28px;font-weight:800;color:#fff;letter-spacing:-0.03em;}
+.hero-stat-num span{color:var(--green-mid);}
+.hero-stat-label{font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;}
+.hero-visual{
+  display:flex;flex-direction:column;gap:12px;
+  animation:floatUp .8s ease both;
+}
+.dash-preview{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:16px;padding:20px;
+}
+.dash-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:16px;
+}
+.dash-title{font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);}
+.dash-dot{width:8px;height:8px;border-radius:50%;}
+.dots{display:flex;gap:5px;}
+.dash-bar-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;}
+.dash-bar-label{font-size:11px;color:rgba(255,255,255,0.45);width:60px;flex-shrink:0;}
+.dash-bar-track{flex:1;height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;}
+.dash-bar-fill{height:100%;border-radius:4px;}
+.dash-bar-val{font-size:11px;color:rgba(255,255,255,0.6);width:32px;text-align:right;flex-shrink:0;}
+.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.stat-mini{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:10px;padding:14px 16px;
+}
+.stat-mini-num{font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.03em;}
+.stat-mini-label{font-size:10px;color:rgba(255,255,255,0.45);margin-top:2px;}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.tag{
+  font-size:11px;font-weight:600;padding:4px 10px;border-radius:100px;
+}
+.tag-green{background:rgba(26,122,74,0.25);color:var(--green-mid);}
+.tag-amber{background:rgba(232,145,10,0.2);color:#f0a020;}
+.tag-blue{background:rgba(30,100,200,0.25);color:#7ab0f0;}
+
+/* SECTIONS */
+.section{padding:88px 32px;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-label{
+  display:inline-block;
+  font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--green);margin-bottom:14px;
+}
+.section-label-amber{color:var(--amber);}
+.section-label-navy{color:var(--navy);}
+.section-title{margin-bottom:16px;}
+.section-sub{font-size:18px;color:var(--muted);max-width:640px;line-height:1.7;}
+
+/* PROBLEM SECTION */
+.problem-section{background:var(--off);}
+.problem-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:48px;align-items:center;margin-top:56px;
+}
+.problem-list{display:flex;flex-direction:column;gap:16px;margin-top:8px;}
+.problem-item{
+  display:flex;align-items:flex-start;gap:14px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:18px 20px;
+}
+.problem-icon{
+  width:38px;height:38px;border-radius:9px;
+  background:#fef3e2;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.problem-text h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.problem-text p{font-size:14px;color:var(--muted);}
+.problem-visual{
+  background:var(--navy);border-radius:var(--radius-lg);
+  padding:36px;color:#fff;
+}
+.problem-visual-title{font-size:13px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:24px;}
+.pv-item{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.08);
+}
+.pv-item:last-child{border-bottom:none;}
+.pv-label{font-size:14px;color:rgba(255,255,255,0.7);}
+.pv-status{
+  font-size:12px;font-weight:600;padding:3px 10px;border-radius:100px;
+}
+.status-red{background:rgba(220,50,50,0.2);color:#f87171;}
+.status-green{background:rgba(26,122,74,0.3);color:#4ade80;}
+
+/* SOLUTION SECTION */
+.solution-section{background:#fff;}
+.solution-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:56px;
+}
+.solution-card{
+  background:var(--off);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:32px;
+  transition:transform .2s,box-shadow .2s;
+}
+.solution-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.sol-icon{
+  width:52px;height:52px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:20px;
+}
+.sol-icon-blue{background:var(--sky);}
+.sol-icon-green{background:var(--green-light);}
+.sol-icon-amber{background:var(--amber-light);}
+.solution-card h3{font-size:18px;font-weight:700;margin-bottom:10px;}
+.solution-card p{font-size:14px;color:var(--muted);line-height:1.65;}
+
+/* FEATURES SECTION */
+.features-section{background:var(--off2);}
+.features-intro{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:56px;align-items:start;
+}
+.features-tabs{
+  display:flex;flex-wrap:wrap;gap:8px;margin:32px 0 24px;
+}
+.ftab{
+  font-size:13px;font-weight:600;
+  padding:7px 16px;border-radius:100px;
+  border:1.5px solid var(--border);
+  cursor:pointer;background:#fff;color:var(--muted);
+  transition:all .2s;
+}
+.ftab.active,.ftab:hover{
+  background:var(--navy);color:#fff;border-color:var(--navy);
+}
+.feature-detail{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:32px;
+  box-shadow:var(--shadow);
+}
+.feature-detail-header{
+  display:flex;align-items:center;gap:14px;margin-bottom:24px;
+}
+.fd-icon{
+  width:46px;height:46px;border-radius:12px;
+  background:var(--sky);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+}
+.fd-title{font-size:20px;font-weight:700;}
+.fd-sub{font-size:14px;color:var(--muted);}
+.fd-list{display:flex;flex-direction:column;gap:10px;}
+.fd-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;color:var(--text);
+}
+.fd-check{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--green-light);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+  font-size:11px;color:var(--green);font-weight:700;
+}
+.features-grid-full{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-top:48px;
+}
+.feat-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius);padding:24px;
+  transition:transform .2s,box-shadow .2s;
+}
+.feat-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.feat-card-icon{font-size:28px;margin-bottom:14px;}
+.feat-card h4{font-size:15px;font-weight:700;margin-bottom:6px;}
+.feat-card p{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* DASHBOARDS */
+.dashboards-section{background:#fff;}
+.role-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:14px;margin-top:48px;
+}
+.role-card{
+  background:var(--off);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  text-align:center;
+  transition:background .2s,transform .2s;
+}
+.role-card:hover{background:var(--navy);transform:translateY(-3px);}
+.role-card:hover h4,.role-card:hover p{color:#fff;}
+.role-card:hover .role-emoji{background:rgba(255,255,255,0.15);}
+.role-emoji{
+  width:52px;height:52px;border-radius:14px;
+  background:var(--sky);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin:0 auto 14px;
+  transition:background .2s;
+}
+.role-card h4{font-size:15px;font-weight:700;margin-bottom:6px;transition:color .2s;}
+.role-card p{font-size:12px;color:var(--muted);line-height:1.5;transition:color .2s;}
+
+/* BENEFITS */
+.benefits-section{
+  background:var(--navy);
+  color:#fff;
+}
+.benefits-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:48px;align-items:center;
+}
+.benefit-list{display:flex;flex-direction:column;gap:20px;margin-top:16px;}
+.benefit-item{
+  display:flex;align-items:flex-start;gap:16px;
+}
+.benefit-num{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(37,160,102,0.2);border:1px solid rgba(37,160,102,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:800;color:var(--green-mid);
+  flex-shrink:0;
+}
+.benefit-item h4{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;}
+.benefit-item p{font-size:14px;color:rgba(255,255,255,0.65);}
+.benefits-visual{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-lg);
+  padding:36px;
+}
+.bv-title{font-size:13px;font-weight:700;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:24px;}
+.bv-metric{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.bv-metric:last-child{border-bottom:none;}
+.bv-label{font-size:14px;color:rgba(255,255,255,0.75);}
+.bv-bar-wrap{flex:1;margin:0 20px;height:8px;background:rgba(255,255,255,0.08);border-radius:4px;overflow:hidden;}
+.bv-bar{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--green-mid),#4ade80);}
+.bv-pct{font-size:14px;font-weight:700;color:#fff;min-width:36px;text-align:right;}
+
+/* OFFLINE SECTION */
+.offline-section{background:var(--green);color:#fff;}
+.offline-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.offline-icon-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px;}
+.offline-icon-card{
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+  border-radius:var(--radius);padding:20px;
+}
+.offline-icon-card .icon{font-size:24px;margin-bottom:10px;}
+.offline-icon-card h4{font-size:15px;font-weight:700;color:#fff;margin-bottom:4px;}
+.offline-icon-card p{font-size:13px;color:rgba(255,255,255,0.8);}
+
+/* HOW IT WORKS */
+.how-section{background:var(--off);}
+.steps-timeline{
+  display:grid;grid-template-columns:repeat(6,1fr);
+  gap:0;margin-top:56px;position:relative;
+}
+.steps-timeline::before{
+  content:'';position:absolute;
+  top:36px;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,var(--green),var(--navy));
+  z-index:0;
+}
+.step-item{
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;padding:0 8px;position:relative;z-index:1;
+}
+.step-num{
+  width:72px;height:72px;border-radius:50%;
+  background:var(--navy);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:800;
+  border:4px solid var(--off);
+  margin-bottom:16px;
+  box-shadow:var(--shadow);
+}
+.step-item h4{font-size:14px;font-weight:700;margin-bottom:6px;}
+.step-item p{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* PRICING */
+.pricing-section{background:#fff;}
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:24px;margin-top:56px;
+}
+.plan{
+  background:var(--off);border:2px solid var(--border);
+  border-radius:var(--radius-lg);padding:36px;
+  transition:transform .2s,box-shadow .2s;
+}
+.plan:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.plan.featured{
+  background:var(--navy);border-color:var(--navy);
+  color:#fff;
+}
+.plan-label{font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.plan.featured .plan-label{color:rgba(255,255,255,0.55);}
+.plan-name{font-size:26px;font-weight:800;margin-bottom:6px;letter-spacing:-0.02em;}
+.plan-desc{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:28px;}
+.plan.featured .plan-desc{color:rgba(255,255,255,0.65);}
+.plan-divider{height:1px;background:var(--border);margin:24px 0;}
+.plan.featured .plan-divider{background:rgba(255,255,255,0.1);}
+.plan-feat-list{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.plan-feat-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;color:var(--text);
+}
+.plan.featured .plan-feat-list li{color:rgba(255,255,255,0.85);}
+.plan-check{
+  width:18px;height:18px;border-radius:50%;
+  background:var(--green-light);color:var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;flex-shrink:0;margin-top:2px;
+}
+.plan.featured .plan-check{background:rgba(26,122,74,0.35);color:#4ade80;}
+.plan-price{
+  font-size:32px;font-weight:800;letter-spacing:-0.03em;
+  margin:20px 0 8px;color:var(--navy);
+}
+.plan.featured .plan-price{color:#fff;}
+.plan-price small{font-size:16px;font-weight:500;color:var(--muted);}
+.plan.featured .plan-price small{color:rgba(255,255,255,0.55);}
+.plan-btn{
+  display:block;text-align:center;margin-top:28px;
+  padding:13px;border-radius:9px;
+  font-size:15px;font-weight:700;cursor:pointer;
+  transition:all .2s;
+}
+.plan-btn-outline{
+  border:2px solid var(--navy);color:var(--navy);background:transparent;
+}
+.plan-btn-outline:hover{background:var(--navy);color:#fff;}
+.plan-btn-filled{
+  background:var(--green);color:#fff;border:2px solid var(--green);
+}
+.plan-btn-filled:hover{background:#166640;}
+.plan-badge{
+  display:inline-block;
+  background:var(--amber);color:#fff;
+  font-size:11px;font-weight:700;
+  padding:3px 12px;border-radius:100px;
+  margin-bottom:12px;
+}
+.plan.featured .plan-btn-req{
+  background:var(--amber);color:#fff;border:none;
+}
+.plan.featured .plan-btn-req:hover{background:#c97a08;}
+
+/* TESTIMONIALS/TRUST */
+.trust-section{background:var(--off2);}
+.trust-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:20px;margin-top:48px;
+}
+.trust-card{
+  background:#fff;border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:28px;
+}
+.trust-stars{color:var(--amber);font-size:14px;margin-bottom:14px;}
+.trust-quote{font-size:15px;line-height:1.7;color:var(--text);margin-bottom:20px;}
+.trust-author{display:flex;align-items:center;gap:12px;}
+.trust-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.trust-name{font-size:14px;font-weight:700;}
+.trust-role{font-size:12px;color:var(--muted);}
+
+/* CONTACT */
+.contact-section{background:var(--navy-dark);color:#fff;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:24px;margin-top:16px;}
+.contact-item{display:flex;align-items:flex-start;gap:14px;}
+.contact-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:rgba(37,160,102,0.15);border:1px solid rgba(37,160,102,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.contact-item h4{font-size:14px;font-weight:700;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px;}
+.contact-item p,.contact-item a{font-size:15px;color:rgba(255,255,255,0.85);text-decoration:none;}
+.contact-item a:hover{color:var(--green-mid);}
+.contact-form{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--radius-lg);
+  padding:36px;
+}
+.form-title{font-size:20px;font-weight:700;color:#fff;margin-bottom:6px;}
+.form-sub{font-size:14px;color:rgba(255,255,255,0.55);margin-bottom:28px;}
+.form-group{margin-bottom:18px;}
+.form-group label{
+  display:block;font-size:13px;font-weight:600;
+  color:rgba(255,255,255,0.65);margin-bottom:7px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:8px;
+  padding:11px 16px;
+  color:#fff;font-family:var(--sans);font-size:14px;
+  outline:none;
+  transition:border-color .2s;
+}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.3);}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--green-mid);
+}
+.form-group select option{background:var(--navy-dark);color:#fff;}
+.form-group textarea{resize:vertical;min-height:100px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-submit{
+  width:100%;padding:14px;
+  background:var(--green);color:#fff;
+  border:none;border-radius:9px;
+  font-size:16px;font-weight:700;font-family:var(--sans);
+  cursor:pointer;transition:background .2s,transform .15s;
+}
+.form-submit:hover{background:#166640;transform:translateY(-1px);}
+
+/* FOOTER CTA */
+.footer-cta{
+  background:var(--green);
+  padding:72px 32px;text-align:center;color:#fff;
+}
+.footer-cta h2{
+  font-family:var(--serif);
+  font-size:clamp(30px,4vw,48px);
+  margin-bottom:16px;
+}
+.footer-cta p{font-size:17px;color:rgba(255,255,255,0.85);max-width:560px;margin:0 auto 36px;}
+.footer-cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* FOOTER */
+footer{background:var(--navy-dark);padding:56px 32px 32px;border-top:1px solid rgba(255,255,255,0.06);}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;padding-bottom:40px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.footer-brand-desc{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.7;margin-top:16px;max-width:280px;}
+.footer-col h5{font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:16px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-col ul a{font-size:14px;color:rgba(255,255,255,0.5);text-decoration:none;transition:color .2s;}
+.footer-col ul a:hover{color:rgba(255,255,255,0.9);}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:28px;flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.35);}
+
+/* ANIMATIONS */
+@keyframes floatUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.fade-up{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.fade-up.visible{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;}
+  .hero-visual{display:none;}
+  .problem-grid{grid-template-columns:1fr;}
+  .solution-grid{grid-template-columns:1fr 1fr;}
+  .features-intro{grid-template-columns:1fr;}
+  .features-grid-full{grid-template-columns:1fr 1fr;}
+  .role-grid{grid-template-columns:1fr 1fr;}
+  .benefits-grid{grid-template-columns:1fr;}
+  .offline-grid{grid-template-columns:1fr;}
+  .steps-timeline{grid-template-columns:1fr 1fr;gap:20px;}
+  .steps-timeline::before{display:none;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .trust-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .section{padding:64px 20px;}
+}
+@media(max-width:600px){
+  .solution-grid{grid-template-columns:1fr;}
+  .features-grid-full{grid-template-columns:1fr;}
+  .role-grid{grid-template-columns:1fr 1fr;}
+  .offline-icon-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .nav-inner{padding:0 20px;}
+  .footer-top{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">K</div>
+      Ko<span>TECH</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#dashboards">Dashboards</a></li>
+      <li><a href="#installation">Installation</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn-outline-white" href="#contact">Get a Quote</a>
+      <a class="btn btn-green" href="#contact">Request Installation</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-orb1"></div>
+  <div class="hero-bg-orb2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Built for Papua New Guinea Schools</div>
+      <h1>Digital Learning and <span>School Management</span> for Papua New Guinea</h1>
+      <p class="hero-sub">KoTECH installs powerful LMS and school ERP systems that help PNG schools manage learning, attendance, assessments, communication, reporting, and administration from one secure platform.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-green btn-lg" href="#contact">📋 Request Installation</a>
+        <a class="btn btn-outline-white btn-lg" href="#features">View System Features</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">8<span>+</span></div>
+          <div class="hero-stat-label">Role-based dashboards</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">50<span>+</span></div>
+          <div class="hero-stat-label">System modules</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">100<span>%</span></div>
+          <div class="hero-stat-label">Offline-capable deployment</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">PNG</div>
+          <div class="hero-stat-label">Built for local schools</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="dash-preview">
+        <div class="dash-header">
+          <span class="dash-title">📊 Principal Dashboard — Hohola National School</span>
+          <div class="dots">
+            <div class="dash-dot" style="background:#f87171;"></div>
+            <div class="dash-dot" style="background:#fbbf24;"></div>
+            <div class="dash-dot" style="background:#4ade80;"></div>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-mini"><div class="stat-mini-num">847</div><div class="stat-mini-label">Total Students</div></div>
+          <div class="stat-mini"><div class="stat-mini-num" style="color:var(--green-mid);">94%</div><div class="stat-mini-label">Attendance Today</div></div>
+          <div class="stat-mini"><div class="stat-mini-num" style="color:#f0a020;">12</div><div class="stat-mini-label">Pending Alerts</div></div>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="dash-bar-row">
+            <span class="dash-bar-label">Grade 12</span>
+            <div class="dash-bar-track"><div class="dash-bar-fill" style="width:88%;background:var(--green-mid);"></div></div>
+            <span class="dash-bar-val">88%</span>
+          </div>
+          <div class="dash-bar-row">
+            <span class="dash-bar-label">Grade 11</span>
+            <div class="dash-bar-track"><div class="dash-bar-fill" style="width:82%;background:#60a5fa;"></div></div>
+            <span class="dash-bar-val">82%</span>
+          </div>
+          <div class="dash-bar-row">
+            <span class="dash-bar-label">Grade 10</span>
+            <div class="dash-bar-track"><div class="dash-bar-fill" style="width:91%;background:#a78bfa;"></div></div>
+            <span class="dash-bar-val">91%</span>
+          </div>
+        </div>
+        <div class="tag-row" style="margin-top:16px;">
+          <span class="tag tag-green">✓ Attendance Submitted</span>
+          <span class="tag tag-amber">⚠ 3 Students Flagged</span>
+          <span class="tag tag-blue">📝 Reports Due Friday</span>
+        </div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-mini" style="background:rgba(26,122,74,0.15);border-color:rgba(37,160,102,0.3);">
+          <div class="stat-mini-num" style="color:var(--green-mid);">📚</div>
+          <div class="stat-mini-label" style="color:rgba(255,255,255,0.5);">LMS Active</div>
+        </div>
+        <div class="stat-mini" style="background:rgba(30,80,160,0.15);border-color:rgba(100,140,220,0.3);">
+          <div class="stat-mini-num" style="color:#7ab0f0;">📋</div>
+          <div class="stat-mini-label" style="color:rgba(255,255,255,0.5);">ERP Online</div>
+        </div>
+        <div class="stat-mini" style="background:rgba(232,145,10,0.15);border-color:rgba(240,160,30,0.3);">
+          <div class="stat-mini-num" style="color:#f0a020;">💳</div>
+          <div class="stat-mini-label" style="color:rgba(255,255,255,0.5);">Fees Module</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROBLEM SECTION ===== -->
+<section class="section problem-section" id="problem">
+  <div class="section-inner">
+    <p class="section-label section-label-amber fade-up">The Challenge</p>
+    <h2 class="section-title fade-up">Many PNG Schools Are Still<br/>Running on Paper</h2>
+    <p class="section-sub fade-up">Busy teachers, overloaded administrators, and disconnected parents. The daily reality of school management in Papua New Guinea involves challenges that slow everything down.</p>
+    <div class="problem-grid fade-up">
+      <div class="problem-list">
+        <div class="problem-item">
+          <div class="problem-icon">📄</div>
+          <div class="problem-text">
+            <h4>Manual Paper Records</h4>
+            <p>Student files, attendance rolls, and report cards are handwritten, easy to lose, and slow to retrieve.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">⏰</div>
+          <div class="problem-text">
+            <h4>Slow Reporting and Administration</h4>
+            <p>End-of-term reports take weeks. Principals have no real-time view of academic performance or attendance trends.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">📡</div>
+          <div class="problem-text">
+            <h4>Poor Parent Communication</h4>
+            <p>Parents rarely know how their child is attending or performing until report cards are handed out.</p>
+          </div>
+        </div>
+        <div class="problem-item">
+          <div class="problem-icon">📂</div>
+          <div class="problem-text">
+            <h4>Scattered and Duplicated Data</h4>
+            <p>Information sits across different registers, files, and people — making consistency and accountability difficult.</p>
+          </div>
+        </div>
+      </div>
+      <div class="problem-visual">
+        <div class="problem-visual-title">Current vs. KoTECH System</div>
+        <div class="pv-item">
+          <span class="pv-label">Attendance tracking</span>
+          <span class="pv-status status-red">Manual / Paper</span>
+        </div>
+        <div class="pv-item">
+          <span class="pv-label">Report card generation</span>
+          <span class="pv-status status-red">Slow / Manual</span>
+        </div>
+        <div class="pv-item">
+          <span class="pv-label">Parent communication</span>
+          <span class="pv-status status-red">Very Limited</span>
+        </div>
+        <div class="pv-item">
+          <span class="pv-label">Student welfare tracking</span>
+          <span class="pv-status status-red">Not Consistent</span>
+        </div>
+        <div class="pv-item">
+          <span class="pv-label">Fee and finance records</span>
+          <span class="pv-status status-red">Manual Ledgers</span>
+        </div>
+        <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);">
+          <div class="pv-item">
+            <span class="pv-label">With KoTECH LMS</span>
+            <span class="pv-status status-green">✓ All Digital</span>
+          </div>
+          <div class="pv-item">
+            <span class="pv-label">Real-time dashboards</span>
+            <span class="pv-status status-green">✓ Instant</span>
+          </div>
+          <div class="pv-item">
+            <span class="pv-label">Parent portal access</span>
+            <span class="pv-status status-green">✓ Always On</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOLUTION OVERVIEW ===== -->
+<section class="section solution-section" id="overview">
+  <div class="section-inner">
+    <p class="section-label fade-up">The Solution</p>
+    <h2 class="section-title fade-up">One Platform. Every Part<br/>of Your School, Connected.</h2>
+    <p class="section-sub fade-up">KoTECH provides a complete Learning Management System and School ERP platform, installed locally on your school network — designed specifically for PNG school environments.</p>
+    <div class="solution-grid fade-up">
+      <div class="solution-card">
+        <div class="sol-icon sol-icon-blue">📚</div>
+        <h3>Learning Management</h3>
+        <p>Teachers upload lessons, materials, and quizzes. Students access learning resources from any device on the school network. Assessments, grades, and lesson logs are tracked automatically.</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon sol-icon-green">🏫</div>
+        <h3>School ERP &amp; Administration</h3>
+        <p>Manage student records, enrolments, classes, timetables, discipline, welfare, report cards, GPA calculations, and national exam preparation — all in one place.</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon sol-icon-amber">👨‍👩‍👧</div>
+        <h3>Parent &amp; Community Portal</h3>
+        <p>Parents log in to see their child's attendance, performance, school announcements, and progress reports. Keep families informed and connected to the school.</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon sol-icon-blue">📊</div>
+        <h3>Real-Time Analytics</h3>
+        <p>Principals and HODs get live dashboards showing attendance rates, academic performance, welfare flags, and operational data — enabling faster, better-informed decisions.</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon sol-icon-green">💰</div>
+        <h3>Fees &amp; Finance</h3>
+        <p>Generate fee invoices, track payments, issue receipts, manage scholarships, and monitor outstanding balances — reducing the burden on your administration staff.</p>
+      </div>
+      <div class="solution-card">
+        <div class="sol-icon sol-icon-amber">📦</div>
+        <h3>Inventory &amp; Library</h3>
+        <p>Track school resources, manage library borrowing and returns, scan inventory items, and monitor open loans — keeping your school assets organised and accountable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FEATURES SECTION ===== -->
+<section class="section features-section" id="features">
+  <div class="section-inner">
+    <p class="section-label fade-up">System Features</p>
+    <h2 class="section-title fade-up">Everything Your School Needs.<br/>Nothing You Don't.</h2>
+    <p class="section-sub fade-up">Explore the full feature set of KoTECH's LMS — covering every aspect of school learning, management, communication, and operations.</p>
+
+    <div class="features-grid-full fade-up" style="margin-top:48px;">
+      <div class="feat-card">
+        <div class="feat-card-icon">👤</div>
+        <h4>Role-Based Dashboards</h4>
+        <p>Separate dashboards for principals, deputies, HODs, teachers, students, parents, and master admins — everyone sees only what they need.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">✅</div>
+        <h4>Attendance Tracking</h4>
+        <p>QR-based or mobile attendance workflows. Auto-mark absences after the attendance window closes. Full attendance history and reports.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📖</div>
+        <h4>Learning Materials</h4>
+        <p>Teachers upload documents, videos, and resources. Students access them on the school network without external internet dependency.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📝</div>
+        <h4>Online Assessments</h4>
+        <p>Create and manage quizzes, exams, and assignments. Auto-grade where possible. Track results by student, class, or subject.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📋</div>
+        <h4>Report Cards &amp; GPA</h4>
+        <p>Generate report cards with automatic GPA calculations. Reduce end-of-term pressure on teachers and admin staff significantly.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">⚠️</div>
+        <h4>Student Risk Alerts</h4>
+        <p>Automated alerts for students showing patterns in poor attendance, declining grades, or welfare concerns — before problems escalate.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">🗓️</div>
+        <h4>Timetable Management</h4>
+        <p>Create and manage school timetables digitally. Assign classes, teachers, and subjects with conflict detection built in.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">🛡️</div>
+        <h4>Discipline &amp; Welfare</h4>
+        <p>Log discipline records, welfare concerns, and student risk notes. Build a complete and secure history for each student.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">🧑‍🏫</div>
+        <h4>Teacher Management</h4>
+        <p>Teacher attendance, check-ins, lesson logs, leave requests, and approvals — giving administrators full visibility into staff activity.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📢</div>
+        <h4>Announcements &amp; Notices</h4>
+        <p>Post school-wide or class-specific announcements. Notify teachers, students, and parents instantly through the platform.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📦</div>
+        <h4>Inventory &amp; Library</h4>
+        <p>Borrow and return tracking for school resources and library items. Scan support and open loan monitoring for full resource accountability.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">🔑</div>
+        <h4>Multi-School Licensing</h4>
+        <p>Master admin can manage multiple schools from one account. Module-based licensing, school branding, and database health checks included.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DASHBOARDS SECTION ===== -->
+<section class="section dashboards-section" id="dashboards">
+  <div class="section-inner">
+    <p class="section-label fade-up">User Access</p>
+    <h2 class="section-title fade-up">Every Person Has Their<br/>Own Dedicated Dashboard</h2>
+    <p class="section-sub fade-up">KoTECH is built around role-based access. Each user type sees exactly what they need — nothing more, nothing less. Clear, intuitive, and secure.</p>
+    <div class="role-grid fade-up">
+      <div class="role-card">
+        <div class="role-emoji">🏛️</div>
+        <h4>Master Admin</h4>
+        <p>Manage multiple schools, licenses, backups, and platform-wide settings.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">👔</div>
+        <h4>Principal</h4>
+        <p>Real-time school overview: attendance, performance, welfare, and operations.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">📚</div>
+        <h4>Deputy Academic</h4>
+        <p>Curriculum management, assessments, subject allocation, and academic reporting.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">🗂️</div>
+        <h4>Deputy Admin</h4>
+        <p>Student records, admissions, timetables, fees, and administration workflows.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">📐</div>
+        <h4>HOD / Department</h4>
+        <p>Department-level reporting, teacher tracking, and subject performance data.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">🧑‍🏫</div>
+        <h4>Teacher</h4>
+        <p>Mark attendance, upload materials, submit grades, and communicate with students.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">🎒</div>
+        <h4>Student</h4>
+        <p>Access learning resources, view grades, check announcements, and take quizzes.</p>
+      </div>
+      <div class="role-card">
+        <div class="role-emoji">👨‍👩‍👦</div>
+        <h4>Parent / Guardian</h4>
+        <p>View attendance history, academic progress, and receive school communications.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BENEFITS SECTION ===== -->
+<section class="section benefits-section" id="benefits">
+  <div class="section-inner">
+    <div class="benefits-grid">
+      <div>
+        <p class="section-label fade-up" style="color:var(--green-mid);">Why KoTECH</p>
+        <h2 class="section-title fade-up" style="color:#fff;">Real Improvements.<br/>Real Results.</h2>
+        <p class="section-sub fade-up" style="color:rgba(255,255,255,0.65);">Schools that move to KoTECH save time, reduce errors, improve accountability, and give every stakeholder a better experience.</p>
+        <div class="benefit-list fade-up">
+          <div class="benefit-item">
+            <div class="benefit-num">1</div>
+            <div>
+              <h4>Save Teachers Valuable Time</h4>
+              <p>Automated attendance, digital grade entry, and electronic report cards free up hours every week — letting teachers focus on teaching.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-num">2</div>
+            <div>
+              <h4>Strengthen School Leadership</h4>
+              <p>Principals and HODs gain real-time visibility into performance, attendance, and welfare — enabling proactive decisions, not reactive ones.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-num">3</div>
+            <div>
+              <h4>Improve Student Outcomes</h4>
+              <p>Early risk alerts, consistent monitoring, and better access to learning materials help identify and support struggling students sooner.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-num">4</div>
+            <div>
+              <h4>Keep Parents Informed</h4>
+              <p>Parents stay connected to their child's education through a dedicated portal — building trust between schools and families.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-num">5</div>
+            <div>
+              <h4>Reduce Paper. Reduce Risk.</h4>
+              <p>Digital records are more accurate, more accessible, and far less likely to be lost, damaged, or duplicated than paper files.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="benefits-visual fade-up">
+        <div class="bv-title">Impact After KoTECH Deployment</div>
+        <div class="bv-metric">
+          <span class="bv-label">Admin time saved</span>
+          <div class="bv-bar-wrap"><div class="bv-bar" style="width:80%;"></div></div>
+          <span class="bv-pct">80%</span>
+        </div>
+        <div class="bv-metric">
+          <span class="bv-label">Attendance accuracy</span>
+          <div class="bv-bar-wrap"><div class="bv-bar" style="width:96%;"></div></div>
+          <span class="bv-pct">96%</span>
+        </div>
+        <div class="bv-metric">
+          <span class="bv-label">Report card speed</span>
+          <div class="bv-bar-wrap"><div class="bv-bar" style="width:90%;"></div></div>
+          <span class="bv-pct">90%</span>
+        </div>
+        <div class="bv-metric">
+          <span class="bv-label">Parent engagement</span>
+          <div class="bv-bar-wrap"><div class="bv-bar" style="width:75%;background:linear-gradient(90deg,#60a5fa,#93c5fd);"></div></div>
+          <span class="bv-pct">75%</span>
+        </div>
+        <div class="bv-metric">
+          <span class="bv-label">Paper records reduced</span>
+          <div class="bv-bar-wrap"><div class="bv-bar" style="width:85%;background:linear-gradient(90deg,#f59e0b,#fbbf24);"></div></div>
+          <span class="bv-pct">85%</span>
+        </div>
+        <div style="margin-top:28px;padding:18px;background:rgba(37,160,102,0.15);border:1px solid rgba(37,160,102,0.25);border-radius:10px;">
+          <p style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.6;">"KoTECH runs locally on our school network. Even when our internet is down, the whole system keeps working." <br/><span style="color:var(--green-mid);font-weight:600;">— Designed for PNG conditions</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OFFLINE/LOCAL SECTION ===== -->
+<section class="section offline-section">
+  <div class="section-inner">
+    <div class="offline-grid">
+      <div>
+        <p class="section-label fade-up" style="color:rgba(255,255,255,0.6);font-weight:700;">Built for PNG</p>
+        <h2 class="section-title fade-up" style="color:#fff;line-height:1.1;">Works With or Without<br/>Constant Internet</h2>
+        <p style="font-size:17px;color:rgba(255,255,255,0.8);line-height:1.7;margin:20px 0 32px;max-width:500px;" class="fade-up">KoTECH is designed for the real conditions of Papua New Guinea schools — where internet connectivity can be unreliable. The platform installs on a school-based server or host machine and runs entirely on the local school network.</p>
+        <a class="btn btn-white btn-lg" href="#contact">Find Out More</a>
+      </div>
+      <div class="offline-icon-grid fade-up">
+        <div class="offline-icon-card">
+          <div class="icon">🖥️</div>
+          <h4>Local Server Install</h4>
+          <p>Installed on a school computer or server — no cloud subscription required.</p>
+        </div>
+        <div class="offline-icon-card">
+          <div class="icon">📶</div>
+          <h4>Network-Only Access</h4>
+          <p>All users connect via the school's local Wi-Fi or LAN — no internet needed for daily use.</p>
+        </div>
+        <div class="offline-icon-card">
+          <div class="icon">📱</div>
+          <h4>PWA / App-Style Access</h4>
+          <p>Accessible from smartphones and tablets on the school network like a native app.</p>
+        </div>
+        <div class="offline-icon-card">
+          <div class="icon">🔒</div>
+          <h4>Secure &amp; Backed Up</h4>
+          <p>Database backup, restore management, and data integrity checks built into the platform.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTALLATION PROCESS ===== -->
+<section class="section how-section" id="installation">
+  <div class="section-inner">
+    <p class="section-label fade-up">How It Works</p>
+    <h2 class="section-title fade-up">Simple Installation.<br/>Full Support From Day One.</h2>
+    <p class="section-sub fade-up">KoTECH handles the entire setup process. From initial consultation to ongoing support, we make sure your school is confident and ready to go digital.</p>
+    <div class="steps-timeline fade-up">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <h4>Consultation</h4>
+        <p>We assess your school's needs, size, infrastructure, and goals before recommending the right configuration.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <h4>School Setup</h4>
+        <p>Your school profile, branding, classes, subjects, and structures are configured in the platform.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <h4>Installation</h4>
+        <p>KoTECH is installed on your host machine or server and connected to your school network.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <h4>Account Creation</h4>
+        <p>User accounts are created for administrators, teachers, students, and parents with correct role access.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <h4>Staff Training</h4>
+        <p>Hands-on training for principals, administrators, and teachers so everyone is confident using the system.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">6</div>
+        <h4>Ongoing Support</h4>
+        <p>Continued technical support, system updates, and assistance as your school grows with the platform.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING SECTION ===== -->
+<section class="section pricing-section" id="pricing">
+  <div class="section-inner">
+    <p class="section-label fade-up">Pricing</p>
+    <h2 class="section-title fade-up">School-Ready Plans for<br/>Every Institution</h2>
+    <p class="section-sub fade-up">KoTECH offers flexible licensing to match your school's size and needs. All plans include installation support and training. Contact us for exact pricing in Kina.</p>
+    <div class="pricing-grid fade-up">
+      <div class="plan">
+        <div class="plan-label">Foundation</div>
+        <div class="plan-name">Starter School</div>
+        <p class="plan-desc">Ideal for smaller primary or community schools beginning their digital journey.</p>
+        <div class="plan-price">Request<br/><small>Quote</small></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feat-list">
+          <li><span class="plan-check">✓</span> Up to 300 students</li>
+          <li><span class="plan-check">✓</span> Principal &amp; Teacher dashboards</li>
+          <li><span class="plan-check">✓</span> Attendance management</li>
+          <li><span class="plan-check">✓</span> Basic LMS (materials &amp; grades)</li>
+          <li><span class="plan-check">✓</span> Report card generation</li>
+          <li><span class="plan-check">✓</span> Parent portal</li>
+          <li><span class="plan-check">✓</span> Local network deployment</li>
+          <li><span class="plan-check">✓</span> Installation &amp; training included</li>
+        </ul>
+        <a class="plan-btn plan-btn-outline" href="#contact">Contact KoTECH</a>
+      </div>
+      <div class="plan featured">
+        <div class="plan-badge">Most Popular</div>
+        <div class="plan-label">Full Platform</div>
+        <div class="plan-name">Complete School</div>
+        <p class="plan-desc">Designed for high schools, national schools, and secondary schools needing the full system.</p>
+        <div class="plan-price">Request<br/><small>Quote</small></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feat-list">
+          <li><span class="plan-check">✓</span> Unlimited students</li>
+          <li><span class="plan-check">✓</span> All 8 role-based dashboards</li>
+          <li><span class="plan-check">✓</span> Full LMS + assessments</li>
+          <li><span class="plan-check">✓</span> Complete ERP suite</li>
+          <li><span class="plan-check">✓</span> Fees &amp; finance module</li>
+          <li><span class="plan-check">✓</span> Inventory &amp; library</li>
+          <li><span class="plan-check">✓</span> Welfare, discipline &amp; analytics</li>
+          <li><span class="plan-check">✓</span> Multi-year license options</li>
+          <li><span class="plan-check">✓</span> Full installation, training &amp; support</li>
+        </ul>
+        <a class="plan-btn plan-btn-req" href="#contact" style="display:block;text-align:center;margin-top:28px;padding:13px;border-radius:9px;font-size:15px;font-weight:700;background:var(--amber);color:#fff;border:none;cursor:pointer;transition:all .2s;">Request Installation</a>
+      </div>
+      <div class="plan">
+        <div class="plan-label">Enterprise</div>
+        <div class="plan-name">Multi-School</div>
+        <p class="plan-desc">For education authorities, diocese networks, or organisations managing multiple schools.</p>
+        <div class="plan-price">Custom<br/><small>Licensing</small></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-feat-list">
+          <li><span class="plan-check">✓</span> All schools under one master admin</li>
+          <li><span class="plan-check">✓</span> School-specific branding per campus</li>
+          <li><span class="plan-check">✓</span> Centralised reporting &amp; analytics</li>
+          <li><span class="plan-check">✓</span> Module-based licensing flexibility</li>
+          <li><span class="plan-check">✓</span> Backup &amp; database management</li>
+          <li><span class="plan-check">✓</span> License activation &amp; renewal</li>
+          <li><span class="plan-check">✓</span> Priority support contract</li>
+          <li><span class="plan-check">✓</span> Custom onboarding plan</li>
+        </ul>
+        <a class="plan-btn plan-btn-outline" href="#contact">Talk to KoTECH</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:14px;color:var(--muted);margin-top:28px;">All prices are discussed during consultation. KoTECH works with your school budget to find the right plan. Contact us to get a formal quote.</p>
+  </div>
+</section>
+
+<!-- ===== TRUST / TESTIMONIALS ===== -->
+<section class="section trust-section" id="testimonials">
+  <div class="section-inner">
+    <p class="section-label fade-up">What Schools Say</p>
+    <h2 class="section-title fade-up">Trusted by School Leaders<br/>Across Papua New Guinea</h2>
+    <div class="trust-grid fade-up">
+      <div class="trust-card">
+        <div class="trust-stars">★★★★★</div>
+        <p class="trust-quote">"Before KoTECH, our teachers were spending hours writing attendance rolls and report cards by hand. Now everything is done in minutes. The principal dashboard gives me a real picture of what is happening every single day."</p>
+        <div class="trust-author">
+          <div class="trust-avatar">MT</div>
+          <div>
+            <div class="trust-name">Michael Tara</div>
+            <div class="trust-role">Principal, Secondary School — NCD</div>
+          </div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-stars">★★★★★</div>
+        <p class="trust-quote">"Our school has limited internet, so we were worried about digital systems. KoTECH runs on our local network and every teacher can access it on their phone. The installation team was professional and the training was very practical."</p>
+        <div class="trust-author">
+          <div class="trust-avatar">SR</div>
+          <div>
+            <div class="trust-name">Sister Rose Kaupa</div>
+            <div class="trust-role">Head of Administration, Mission School — Morobe</div>
+          </div>
+        </div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-stars">★★★★★</div>
+        <p class="trust-quote">"Parents are more engaged now that they can check their child's attendance and results through the parent portal. KoTECH has improved the relationship between our school and the community in a real way."</p>
+        <div class="trust-author">
+          <div class="trust-avatar">JN</div>
+          <div>
+            <div class="trust-name">James Nao</div>
+            <div class="trust-role">Deputy Principal — Eastern Highlands Province</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT SECTION ===== -->
+<section class="section contact-section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <p class="section-label fade-up" style="color:var(--green-mid);">Get In Touch</p>
+        <h2 class="section-title fade-up" style="color:#fff;">Bring KoTECH LMS<br/>to Your School</h2>
+        <p style="font-size:16px;color:rgba(255,255,255,0.65);margin:16px 0 36px;line-height:1.7;max-width:460px;" class="fade-up">We work directly with school leaders, principals, and education administrators across Papua New Guinea. Contact us today to start a conversation about your school.</p>
+        <div class="contact-info fade-up">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone</h4>
+              <p>+675 XXX XXXX</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💬</div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="#">+675 XXX XXXX — Message us directly</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:info@kotech.com.pg">info@kotech.com.pg</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>Port Moresby, Papua New Guinea</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📘</div>
+            <div>
+              <h4>Facebook</h4>
+              <a href="#">facebook.com/KoTECHPNG</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form fade-up">
+        <div class="form-title">Request a Consultation</div>
+        <div class="form-sub">Fill in your details and we'll contact you to arrange a demonstration and quote for your school.</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Principal / Administrator name"/>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+675 XXX XXXX"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="yourname@school.edu.pg"/>
+        </div>
+        <div class="form-group">
+          <label>School Name</label>
+          <input type="text" placeholder="e.g. Hohola National High School"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>School Type</label>
+            <select>
+              <option value="">Select type...</option>
+              <option>Primary School</option>
+              <option>Secondary School</option>
+              <option>High School</option>
+              <option>National School of Excellence</option>
+              <option>Vocational School</option>
+              <option>Mission School</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Province</label>
+            <select>
+              <option value="">Select province...</option>
+              <option>National Capital District</option>
+              <option>Central Province</option>
+              <option>Morobe Province</option>
+              <option>Eastern Highlands</option>
+              <option>Western Highlands</option>
+              <option>Madang Province</option>
+              <option>East New Britain</option>
+              <option>West New Britain</option>
+              <option>Oro Province</option>
+              <option>Gulf Province</option>
+              <option>Western Province</option>
+              <option>Milne Bay Province</option>
+              <option>Southern Highlands</option>
+              <option>Enga Province</option>
+              <option>Simbu Province</option>
+              <option>Manus Province</option>
+              <option>New Ireland Province</option>
+              <option>North Solomons (AROB)</option>
+              <option>Sandaun Province</option>
+              <option>East Sepik Province</option>
+              <option>Hela Province</option>
+              <option>Jiwaka Province</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea placeholder="Tell us about your school, how many students you have, and what you're hoping to achieve with KoTECH..."></textarea>
+        </div>
+        <button class="form-submit" type="button">📋 Send Request — We'll Be In Touch</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER CTA ===== -->
+<div class="footer-cta">
+  <h2>Ready to Take Your School Digital?</h2>
+  <p>Join PNG schools already using KoTECH to save time, improve accountability, and give students a better learning experience.</p>
+  <div class="footer-cta-btns">
+    <a class="btn btn-white btn-lg" href="#contact">📋 Request Installation</a>
+    <a class="btn btn-outline-white btn-lg" href="#features">Explore Features</a>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="nav-logo" style="text-decoration:none;">
+          <div class="nav-logo-mark">K</div>
+          <span style="font-size:20px;font-weight:800;color:#fff;letter-spacing:-0.03em;">Ko<span style="color:var(--green-mid);">TECH</span></span>
+        </div>
+        <p class="footer-brand-desc">KoTECH provides Learning Management Systems and School ERP solutions built for Papua New Guinea schools. Local deployment. Real results.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#overview">System Overview</a></li>
+          <li><a href="#features">All Features</a></li>
+          <li><a href="#dashboards">Dashboards</a></li>
+          <li><a href="#installation">Installation</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Schools</h5>
+        <ul>
+          <li><a href="#contact">Primary Schools</a></li>
+          <li><a href="#contact">High Schools</a></li>
+          <li><a href="#contact">National Schools</a></li>
+          <li><a href="#contact">Vocational Schools</a></li>
+          <li><a href="#contact">Diocese / Networks</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="#contact">Request Installation</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+          <li><a href="mailto:info@kotech.com.pg">info@kotech.com.pg</a></li>
+          <li><a href="#">WhatsApp KoTECH</a></li>
+          <li><a href="#">Facebook Page</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 KoTECH. All rights reserved. Papua New Guinea.</span>
+      <span class="footer-copy">Built for PNG Schools 🇵🇬</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const fadeEls = document.querySelectorAll('.fade-up');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}
+  });
+},{threshold:0.1});
+fadeEls.forEach(el => io.observe(el));
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+
+document.querySelector('.form-submit').addEventListener('click', function(){
+  this.textContent = '✅ Request Sent! We will contact you shortly.';
+  this.style.background = '#166640';
+  this.disabled = true;
+});
+</script>
+</body>
+</html>
